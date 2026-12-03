@@ -3,34 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>portofolio | abū muḥaṁad ibnu muṣliḥ</title>
+  <title>portofolio | nama anda</title>
   
-  <!-- Import Google Font: Gentium Plus -->
+  <!-- google font: gentium plus -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS via CDN -->
+  <!-- tailwind css -->
   <script src="https://tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Gentium Plus"', 'serif'],
-            serif: ['"Gentium Plus"', 'serif'],
-          },
           colors: {
-            primary: '#2563eb',
-            secondary: '#1e293b',
+            cream: '#FAF8F5',
+            accent: '#F5C443',
+            accentHover: '#E5B230',
+            ink: '#18181B',
           }
         }
       }
     }
   </script>
   <style>
-    /* Memastikan seluruh halaman menggunakan Gentium Plus dan lowercase */
     *, *::before, *::after {
       font-family: 'Gentium Plus', serif !important;
       text-transform: lowercase !important;
@@ -40,139 +37,182 @@
       text-transform: lowercase !important;
     }
 
-    .fade-in {
-      animation: fadeIn 0.8s ease-in-out;
+    /* pola titik-titik modern minimalis seperti referensi */
+    .bg-dots {
+      background-image: radial-gradient(#d4d4d8 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px); }
+    .dark .bg-dots {
+      background-image: radial-gradient(#3f3f46 1.5px, transparent 1.5px);
+    }
+
+    .fade-up {
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 text-lg">
+<body class="bg-white text-ink dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-300 text-lg antialiased selection:bg-accent/40">
 
-  <!-- navbar -->
-  <header class="fixed top-0 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 z-50">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="#" class="text-2xl font-bold tracking-tight text-blue-600 dark:text-blue-400">abū muḥaṁad.</a>
+  <!-- navbar minimalis -->
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 py-6 flex justify-between items-center">
+      <a href="#" class="flex items-center gap-2.5 text-2xl font-bold tracking-tight">
+        <span class="w-7 h-7 rounded bg-accent inline-flex items-center justify-center text-ink text-base">n.</span>
+        <span>namaanda</span>
+      </a>
       
-      <nav class="hidden md:flex space-x-8 text-base font-normal">
-        <a href="#tentang" class="hover:text-blue-600 dark:hover:text-blue-400 transition">tentang</a>
-        <a href="#keahlian" class="hover:text-blue-600 dark:hover:text-blue-400 transition">keahlian</a>
-        <a href="#proyek" class="hover:text-blue-600 dark:hover:text-blue-400 transition">proyek</a>
-        <a href="#kontak" class="hover:text-blue-600 dark:hover:text-blue-400 transition">kontak</a>
+      <nav class="hidden md:flex items-center space-x-10 text-base text-zinc-600 dark:text-zinc-400">
+        <a href="#tentang" class="hover:text-ink dark:hover:text-white transition">tentang</a>
+        <a href="#keahlian" class="hover:text-ink dark:hover:text-white transition">keahlian</a>
+        <a href="#karya" class="hover:text-ink dark:hover:text-white transition">karya & proyek</a>
+        <a href="#kontak" class="hover:text-ink dark:hover:text-white transition">kontak</a>
       </nav>
 
-      <!-- tombol dark mode -->
-      <button id="theme-toggle" aria-label="ubah tema" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-        <span id="theme-icon">🌙</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- hero section -->
-  <section class="pt-32 pb-20 px-6 max-w-5xl mx-auto flex flex-col-reverse md:flex-row items-center gap-12 fade-in">
-    <div class="flex-1 text-center md:text-left">
-      <span class="inline-block py-1 px-3 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-sm font-bold mb-4">
-        tersedia untuk proyek & kolaborasi
-      </span>
-      <h1 class="text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-4">
-        halo, saya <span class="text-blue-600 dark:text-blue-400">abū muḥaṁad ibnu muṣliḥ</span>
-      </h1>
-      <p class="text-xl text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-        seorang <strong>transliteration specialist</strong> yang fokus memperkenalkan penulisan unik dari ḥuruf arab ke ḥuruf latin.
-      </p>
-      <div class="flex flex-wrap justify-center md:justify-start gap-4">
-        <a href="#proyek" class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition shadow-sm">
-          lihat proyek
-        </a>
-        <a href="#kontak" class="px-6 py-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition">
+      <div class="flex items-center gap-4">
+        <button id="theme-toggle" aria-label="ubah tema" class="p-2 text-zinc-500 hover:text-ink dark:hover:text-white transition">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <a href="#kontak" class="px-5 py-2.5 bg-accent hover:bg-accentHover text-ink font-bold text-base transition">
           hubungi saya
         </a>
       </div>
     </div>
+  </header>
 
-    <!-- foto profil placeholder -->
-    <div class="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-blue-600/20 shadow-xl flex-shrink-0 bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
-      <img src="https://unsplash.com" alt="foto profil" class="w-full h-full object-cover">
+  <!-- hero section editorial -->
+  <section class="relative overflow-hidden py-16 md:py-28 px-6 md:px-10">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center fade-up">
+      
+      <!-- kolom teks kiri -->
+      <div class="md:col-span-7 space-y-6">
+        <p class="text-base text-zinc-500 dark:text-zinc-400 tracking-wide">
+          portofolio & arsip karya digital
+        </p>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.15] tracking-tight">
+          merancang karya digital yang sederhana, fungsional & bermakna.
+        </h1>
+        <p class="text-xl text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
+          halo, saya <span class="text-ink dark:text-white font-bold underline decoration-accent decoration-2 underline-offset-4">nama lengkap anda</span> — seorang kreator & pengembang web yang berfokus pada desain minimalis dan pengalaman pengguna yang jernih.
+        </p>
+        <div class="pt-4 flex flex-wrap items-center gap-6">
+          <a href="#karya" class="px-7 py-3.5 bg-accent hover:bg-accentHover text-ink font-bold text-base transition">
+            jelajahi karya
+          </a>
+          <a href="#tentang" class="px-7 py-3.5 border border-zinc-300 dark:border-zinc-700 hover:border-ink dark:hover:border-white text-base transition">
+            tentang saya
+          </a>
+        </div>
+      </div>
+
+      <!-- kolom visual kanan (gaya kartu editorial dengan lingkaran kuning & dot pattern) -->
+      <div class="md:col-span-5 relative flex justify-center">
+        <!-- dekorasi pola titik -->
+        <div class="absolute -bottom-6 -left-4 w-40 h-40 bg-dots opacity-70 -z-10"></div>
+        <div class="absolute -top-6 -right-4 w-32 h-32 bg-dots opacity-70 -z-10"></div>
+
+        <!-- kartu utama -->
+        <div class="w-full max-w-sm bg-cream dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 p-10 text-center shadow-sm relative">
+          <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-6">edisi portofolio 2026</p>
+          
+          <!-- lingkaran aksen kuning -->
+          <div class="w-56 h-56 mx-auto rounded-full bg-accent flex flex-col items-center justify-center p-6 text-ink shadow-inner">
+            <span class="text-2xl font-bold leading-snug tracking-tight">desain &<br>pengembangan</span>
+            <span class="w-8 h-[1px] bg-ink/40 my-3"></span>
+            <span class="text-sm leading-tight">pendekatan minimalis untuk solusi modern</span>
+          </div>
+
+          <p class="mt-8 text-sm text-zinc-500 dark:text-zinc-400">
+            berbasis di indonesia • tersedia untuk kolaborasi
+          </p>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- tentang saya -->
-  <section id="tentang" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800 px-6">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold mb-6">tentang saya</h2>
-      <div class="grid md:grid-cols-3 gap-8 text-slate-600 dark:text-slate-300 leading-relaxed">
-        <div class="md:col-span-2 space-y-4">
-          <p>
-            saya memiliki pengalaman lebih dari 3 tahun dalam merancang dan mengembangkan solusi digital berbasis web. saya senang memecahkan masalah kompleks menjadi antarmuka yang sederhana dan intuitif.
-          </p>
-          <p>
-            saat ini saya fokus pada pengembangan front-end modern, integrasi api, serta optimalisasi performa website agar memberikan pengalaman terbaik di berbagai perangkat.
-          </p>
-        </div>
-        <div class="bg-slate-50 dark:bg-slate-800/60 p-6 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3 text-base">
-          <div><span class="font-bold text-slate-900 dark:text-white">lokasi:</span> jakarta, indonesia</div>
-          <div><span class="font-bold text-slate-900 dark:text-white">email:</span> primeshop62@gmail.com</div>
-          <div><span class="font-bold text-slate-900 dark:text-white">pendidikan:</span> s1 ḥukum ékonomi</div>
-          <div><span class="font-bold text-slate-900 dark:text-white">status:</span> freelance</div>
-        </div>
+  <!-- strip partner / pencapaian -->
+  <section class="border-y border-zinc-100 dark:border-zinc-900 py-10 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <p class="text-sm text-zinc-400 mb-6">bidang fokus & teknologi yang digunakan</p>
+      <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 text-xl font-bold text-zinc-400 dark:text-zinc-600">
+        <span>ui/ux design</span>
+        <span>•</span>
+        <span>web development</span>
+        <span>•</span>
+        <span>typography</span>
+        <span>•</span>
+        <span>digital product</span>
       </div>
     </div>
   </section>
 
-  <!-- keahlian -->
-  <section id="keahlian" class="py-20 px-6 max-w-5xl mx-auto">
-    <h2 class="text-3xl font-bold mb-8">keahlian utama</h2>
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-      <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-normal text-center shadow-sm">html5 & css3</div>
-      <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-normal text-center shadow-sm">javascript (es6+)</div>
-      <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-normal text-center shadow-sm">tailwind css</div>
-      <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-normal text-center shadow-sm">react / next.js</div>
-      <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-normal text-center shadow-sm">node.js & express</div>
-      <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-normal text-center shadow-sm">ui/ux (figma)</div>
-      <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-normal text-center shadow-sm">git & github</div>
-      <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-normal text-center shadow-sm">rest api</div>
+  <!-- tentang saya (latar krem hangat) -->
+  <section id="tentang" class="bg-cream dark:bg-zinc-900/50 py-24 px-6 md:px-10">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+      
+      <!-- foto dengan dekorasi titik -->
+      <div class="md:col-span-5 relative">
+        <div class="absolute -bottom-5 -left-5 w-36 h-36 bg-dots"></div>
+        <div class="relative aspect-[4/5] bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+          <img src="https://unsplash.com" alt="foto profil" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+        </div>
+      </div>
+
+      <!-- narasi tentang saya -->
+      <div class="md:col-span-7 space-y-6 md:pl-6">
+        <h2 class="text-3xl md:text-4xl font-bold">tentang nama lengkap anda</h2>
+        <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          saya percaya bahwa desain yang baik tidak membutuhkan banyak hiasan. dengan memadukan tipografi yang nyaman dibaca, struktur yang jelas, dan performa cepat, setiap produk digital dapat menyampaikan pesannya secara efektif.
+        </p>
+
+        <!-- daftar poin dengan bullet kuning minimalis -->
+        <ul class="space-y-3 pt-2 text-base">
+          <li class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block"></span>
+            <span>pengalaman lebih dari 3 tahun membangun situs web & antarmuka aplikasi</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block"></span>
+            <span>fokus pada desain responsif, aksesibilitas, dan kecepatan muat halaman</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block"></span>
+            <span>terbuka untuk proyek lepas (freelance), konsultasi desain, maupun kerja sama tim</span>
+          </li>
+        </ul>
+
+        <div class="pt-4">
+          <a href="#kontak" class="inline-block px-6 py-3 border border-zinc-300 dark:border-zinc-700 hover:bg-ink hover:text-white dark:hover:bg-white dark:hover:text-ink text-base transition">
+            unduh cv / resume
+          </a>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- portofolio proyek -->
-  <section id="proyek" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800 px-6">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold mb-8">proyek pilihan</h2>
-      <div class="grid md:grid-cols-3 gap-6">
-        
-        <!-- kartu proyek 1 -->
-        <article class="rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:shadow-md transition">
-          <div>
-            <div class="h-44 bg-blue-100 dark:bg-slate-800 overflow-hidden">
-              <img src="https://unsplash.com" alt="proyek 1" class="w-full h-full object-cover">
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold mb-2">dashboard analitik bisnis</h3>
-              <p class="text-base text-slate-600 dark:text-slate-400 mb-4">
-                aplikasi web untuk memantau penjualan harian, stok barang, dan laporan keuangan secara real-time.
-              </p>
-            </div>
-          </div>
-          <div class="px-6 pb-6 pt-2 flex items-center justify-between text-sm font-bold">
-            <span class="text-blue-600 dark:text-blue-400">react • tailwind</span>
-            <a href="#" class="underline hover:text-blue-600">demo &rarr;</a>
-          </div>
-        </article>
+  <!-- karya & proyek pilihan -->
+  <section id="karya" class="py-24 px-6 md:px-10 max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+      <div>
+        <p class="text-sm text-zinc-400 mb-2">arsip pilihan</p>
+        <h2 class="text-3xl md:text-4xl font-bold">karya & proyek terbaru</h2>
+      </div>
+      <p class="text-base text-zinc-500 max-w-md">
+        kumpulan proyek terpilih yang dikerjakan dengan pendekatan minimalis dan perhatian pada detail.
+      </p>
+    </div>
 
-        <!-- kartu proyek 2 -->
-        <article class="rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:shadow-md transition">
-          <div>
-            <div class="h-44 bg-blue-100 dark:bg-slate-800 overflow-hidden">
-              <img src="https://unsplash.com" alt="proyek 2" class="w-full h-full object-cover">
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold mb-2">toko online minimalis</h3>
-              <p class="text-base text-slate-600 dark:text-slate-400 mb-4">
-                platform e-commerce responsif dengan fitur keranjang belanja, filter kategori, dan integrasi pembayaran.
-              </p>
-            </div>
-          </div>
-          <div class="px-6 pb-6 pt-2 flex items-center justify-between text-sm font-bold">
-            <span class="text-blue-600 dark:text-blue-400">next.js • stripe</span>
+    <div class="grid md:grid-cols-3 gap-10">
+      
+      <!-- item 1 -->
+      <article class="group space-y-4">
+        <div class="aspect-[4/3] bg-cream dark:bg-zinc-900 overflow-hidden border border-zinc-100 dark:border-zinc-800">
+          <img src="https://unsplash.com" alt="proyek 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        </div>
+        <div class="flex items-center justify-between text-sm text-zinc-400 pt-1">
+          <span>web desain & dev</span>
