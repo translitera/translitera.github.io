@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-  <!-- tailwind css -->
+  <!-- tailwind css cdn yang valid -->
   <script src="https://tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -37,7 +37,6 @@
       text-transform: lowercase !important;
     }
 
-    /* pola titik-titik modern minimalis seperti referensi */
     .bg-dots {
       background-image: radial-gradient(#d4d4d8 1.5px, transparent 1.5px);
       background-size: 20px 20px;
@@ -58,8 +57,8 @@
 <body class="bg-white text-ink dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-300 text-lg antialiased selection:bg-accent/40">
 
   <!-- navbar minimalis -->
-  <header class="sticky top-0 z-50 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 py-6 flex justify-between items-center">
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-900">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 py-5 flex justify-between items-center">
       <a href="#" class="flex items-center gap-2.5 text-2xl font-bold tracking-tight">
         <span class="w-7 h-7 rounded bg-accent inline-flex items-center justify-center text-ink text-base">n.</span>
         <span>namaanda</span>
@@ -67,8 +66,8 @@
       
       <nav class="hidden md:flex items-center space-x-10 text-base text-zinc-600 dark:text-zinc-400">
         <a href="#tentang" class="hover:text-ink dark:hover:text-white transition">tentang</a>
-        <a href="#keahlian" class="hover:text-ink dark:hover:text-white transition">keahlian</a>
         <a href="#karya" class="hover:text-ink dark:hover:text-white transition">karya & proyek</a>
+        <a href="#keahlian" class="hover:text-ink dark:hover:text-white transition">keahlian</a>
         <a href="#kontak" class="hover:text-ink dark:hover:text-white transition">kontak</a>
       </nav>
 
@@ -84,10 +83,9 @@
   </header>
 
   <!-- hero section editorial -->
-  <section class="relative overflow-hidden py-16 md:py-28 px-6 md:px-10">
+  <section class="relative overflow-hidden py-16 md:py-24 px-6 md:px-10">
     <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center fade-up">
       
-      <!-- kolom teks kiri -->
       <div class="md:col-span-7 space-y-6">
         <p class="text-base text-zinc-500 dark:text-zinc-400 tracking-wide">
           portofolio & arsip karya digital
@@ -108,17 +106,13 @@
         </div>
       </div>
 
-      <!-- kolom visual kanan (gaya kartu editorial dengan lingkaran kuning & dot pattern) -->
       <div class="md:col-span-5 relative flex justify-center">
-        <!-- dekorasi pola titik -->
         <div class="absolute -bottom-6 -left-4 w-40 h-40 bg-dots opacity-70 -z-10"></div>
         <div class="absolute -top-6 -right-4 w-32 h-32 bg-dots opacity-70 -z-10"></div>
 
-        <!-- kartu utama -->
         <div class="w-full max-w-sm bg-cream dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 p-10 text-center shadow-sm relative">
           <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-6">edisi portofolio 2026</p>
           
-          <!-- lingkaran aksen kuning -->
           <div class="w-56 h-56 mx-auto rounded-full bg-accent flex flex-col items-center justify-center p-6 text-ink shadow-inner">
             <span class="text-2xl font-bold leading-snug tracking-tight">desain &<br>pengembangan</span>
             <span class="w-8 h-[1px] bg-ink/40 my-3"></span>
@@ -134,11 +128,11 @@
     </div>
   </section>
 
-  <!-- strip partner / pencapaian -->
+  <!-- strip fokus -->
   <section class="border-y border-zinc-100 dark:border-zinc-900 py-10 px-6">
     <div class="max-w-5xl mx-auto text-center">
       <p class="text-sm text-zinc-400 mb-6">bidang fokus & teknologi yang digunakan</p>
-      <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 text-xl font-bold text-zinc-400 dark:text-zinc-600">
+      <div class="flex flex-wrap justify-center items-center gap-6 md:gap-14 text-xl font-bold text-zinc-400 dark:text-zinc-600">
         <span>ui/ux design</span>
         <span>•</span>
         <span>web development</span>
@@ -150,11 +144,10 @@
     </div>
   </section>
 
-  <!-- tentang saya (latar krem hangat) -->
+  <!-- tentang saya -->
   <section id="tentang" class="bg-cream dark:bg-zinc-900/50 py-24 px-6 md:px-10">
     <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
       
-      <!-- foto dengan dekorasi titik -->
       <div class="md:col-span-5 relative">
         <div class="absolute -bottom-5 -left-5 w-36 h-36 bg-dots"></div>
         <div class="relative aspect-[4/5] bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
@@ -162,25 +155,23 @@
         </div>
       </div>
 
-      <!-- narasi tentang saya -->
       <div class="md:col-span-7 space-y-6 md:pl-6">
         <h2 class="text-3xl md:text-4xl font-bold">tentang nama lengkap anda</h2>
         <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
           saya percaya bahwa desain yang baik tidak membutuhkan banyak hiasan. dengan memadukan tipografi yang nyaman dibaca, struktur yang jelas, dan performa cepat, setiap produk digital dapat menyampaikan pesannya secara efektif.
         </p>
 
-        <!-- daftar poin dengan bullet kuning minimalis -->
         <ul class="space-y-3 pt-2 text-base">
           <li class="flex items-center gap-3">
-            <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block flex-shrink-0"></span>
             <span>pengalaman lebih dari 3 tahun membangun situs web & antarmuka aplikasi</span>
           </li>
           <li class="flex items-center gap-3">
-            <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block flex-shrink-0"></span>
             <span>fokus pada desain responsif, aksesibilitas, dan kecepatan muat halaman</span>
           </li>
           <li class="flex items-center gap-3">
-            <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block flex-shrink-0"></span>
             <span>terbuka untuk proyek lepas (freelance), konsultasi desain, maupun kerja sama tim</span>
           </li>
         </ul>
@@ -195,7 +186,7 @@
     </div>
   </section>
 
-  <!-- karya & proyek pilihan -->
+  <!-- karya & proyek -->
   <section id="karya" class="py-24 px-6 md:px-10 max-w-6xl mx-auto">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
       <div>
@@ -209,10 +200,19 @@
 
     <div class="grid md:grid-cols-3 gap-10">
       
-      <!-- item 1 -->
+      <!-- proyek 1 -->
       <article class="group space-y-4">
         <div class="aspect-[4/3] bg-cream dark:bg-zinc-900 overflow-hidden border border-zinc-100 dark:border-zinc-800">
           <img src="https://unsplash.com" alt="proyek 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         </div>
         <div class="flex items-center justify-between text-sm text-zinc-400 pt-1">
           <span>web desain & dev</span>
+          <span>2026</span>
+        </div>
+        <h3 class="text-2xl font-bold">platform publikasi digital</h3>
+        <p class="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          antarmuka membaca artikel dan buku digital yang bersih dengan fokus penuh pada kenyamanan tipografi.
+        </p>
+      </article>
+
+      <!-- proyek 2 -->
