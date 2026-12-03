@@ -1,167 +1,252 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>portofolio | nama anda</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <script src="https://tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF8F5',
-            accent: '#F5C443',
-            accentHover: '#E5B230',
-            ink: '#18181B'
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    *, *::before, *::after {
-      font-family: 'Gentium Plus', serif !important;
-      text-transform: lowercase !important;
-    }
-    input::placeholder, textarea::placeholder { text-transform: lowercase !important; }
-    .bg-dots {
-      background-image: radial-gradient(#d4d4d8 1.5px, transparent 1.5px);
-      background-size: 20px 20px;
-    }
-    .dark .bg-dots { background-image: radial-gradient(#3f3f46 1.5px, transparent 1.5px); }
-    .fade-up { animation: fadeUp 0.8s ease-out; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
-</head>
-<body class="bg-white text-ink dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-300 text-lg antialiased">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>portofolio | nama anda</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --cream: #faf8f5;
+    --ink: #18181b;
+    --muted: #64748b;
+    --accent: #f5c443;
+    --border: #e4e4e7;
+  }
+  body.dark {
+    --bg: #09090b;
+    --cream: #121215;
+    --ink: #f4f4f5;
+    --muted: #a1a1aa;
+    --border: #27272a;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Gentium Plus', Georgia, serif;
+    text-transform: lowercase;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 18px;
+    transition: background 0.3s, color 0.3s;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  
+  /* navbar */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-wrap {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 76px;
+  }
+  .logo { font-size: 24px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .logo-box {
+    width: 28px; height: 28px; background: var(--accent); color: #18181b;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; border-radius: 4px;
+  }
+  nav { display: flex; gap: 32px; color: var(--muted); font-size: 16px; }
+  nav a:hover { color: var(--ink); }
+  .btn {
+    display: inline-block; padding: 12px 24px; font-weight: 700; font-size: 16px;
+    cursor: pointer; border: 1px solid transparent; transition: 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: #18181b; }
+  .btn-primary:hover { filter: brightness(0.95); }
+  .btn-outline { border-color: var(--border); background: transparent; color: var(--ink); }
+  .btn-outline:hover { border-color: var(--ink); }
+  .theme-btn { background: none; border: none; font-size: 18px; cursor: pointer; margin-right: 12px; }
 
-  <!-- navbar -->
-  <header class="sticky top-0 z-50 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-900">
-    <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
-      <a href="#" class="flex items-center gap-2.5 text-2xl font-bold">
-        <span class="w-7 h-7 rounded bg-accent inline-flex items-center justify-center text-ink text-base">n.</span>
-        <span>namaanda</span>
-      </a>
-      <nav class="hidden md:flex items-center space-x-10 text-base text-zinc-600 dark:text-zinc-400">
-        <a href="#tentang" class="hover:text-ink dark:hover:text-white transition">tentang</a>
-        <a href="#karya" class="hover:text-ink dark:hover:text-white transition">karya & proyek</a>
-        <a href="#keahlian" class="hover:text-ink dark:hover:text-white transition">keahlian</a>
-        <a href="#kontak" class="hover:text-ink dark:hover:text-white transition">kontak</a>
+  /* hero */
+  .hero { padding: 80px 0; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 60px; align-items: center;
+  }
+  .tag { color: var(--muted); font-size: 15px; margin-bottom: 12px; display: block; }
+  h1 { font-size: 48px; line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.5px; }
+  .hero p { color: var(--muted); font-size: 20px; margin-bottom: 32px; max-width: 540px; }
+  .highlight { color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--accent); }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* editorial card + dot grid */
+  .card-wrap { position: relative; }
+  .dots {
+    position: absolute; width: 130px; height: 130px; z-index: 0;
+    background-image: radial-gradient(var(--muted) 1.5px, transparent 1.5px);
+    background-size: 16px 16px; opacity: 0.35;
+  }
+  .dots-bl { bottom: -20px; left: -20px; }
+  .dots-tr { top: -20px; right: -20px; }
+  .editorial-card {
+    position: relative; z-index: 1; background: var(--cream);
+    border: 1px solid var(--border); padding: 40px 28px; text-align: center;
+  }
+  .circle-badge {
+    width: 210px; height: 210px; border-radius: 50%; background: var(--accent);
+    color: #18181b; margin: 24px auto; padding: 24px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .circle-badge strong { font-size: 22px; line-height: 1.2; }
+  .circle-line { width: 32px; height: 1px; background: rgba(0,0,0,0.3); margin: 12px 0; }
+
+  /* sections */
+  .strip {
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 36px 0; text-align: center; color: var(--muted);
+  }
+  .strip-items {
+    display: flex; justify-content: center; gap: 36px; flex-wrap: wrap;
+    font-weight: 700; font-size: 19px; margin-top: 10px;
+  }
+  .section-cream { background: var(--cream); padding: 90px 0; }
+  .section-white { padding: 90px 0; }
+  h2 { font-size: 34px; margin-bottom: 16px; }
+  
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 60px; align-items: center; }
+  .photo-box {
+    position: relative; z-index: 1; background: var(--border);
+    aspect-ratio: 4/5; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 15px; overflow: hidden;
+  }
+  .about-list { list-style: none; margin: 24px 0 32px; }
+  .about-list li {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 17px;
+  }
+  .dot-bullet {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0;
+  }
+
+  /* projects */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 40px; }
+  .work-thumb {
+    aspect-ratio: 4/3; background: var(--cream); border: 1px solid var(--border);
+    margin-bottom: 16px; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 15px;
+  }
+  .work-meta {
+    display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 6px;
+  }
+  .work-item h3 { font-size: 22px; margin-bottom: 8px; }
+  .work-item p { font-size: 16px; color: var(--muted); }
+
+  /* contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  input, textarea {
+    width: 100%; padding: 14px; margin-bottom: 16px;
+    background: var(--bg); border: 1px solid var(--border); color: var(--ink);
+    font-size: 16px; outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--ink); }
+  footer {
+    border-top: 1px solid var(--border); padding: 40px 0;
+    text-align: center; color: var(--muted); font-size: 15px;
+  }
+
+  @media (max-width: 820px) {
+    .hero-grid, .about-grid, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+    h1 { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo"><span class="logo-box">n.</span><span>namaanda</span></a>
+      <nav>
+        <a href="#tentang">tentang</a>
+        <a href="#karya">karya</a>
+        <a href="#keahlian">keahlian</a>
+        <a href="#kontak">kontak</a>
       </nav>
-      <div class="flex items-center gap-4">
-        <button id="theme-toggle" aria-label="ubah tema" class="p-2 text-zinc-500 hover:text-ink dark:hover:text-white">
-          <span id="theme-icon">🌙</span>
-        </button>
-        <a href="#kontak" class="px-5 py-2.5 bg-accent hover:bg-accentHover text-ink font-bold text-base transition">hubungi saya</a>
+      <div>
+        <button class="theme-btn" id="themeBtn" title="ubah tema">🌙</button>
+        <a href="#kontak" class="btn btn-primary">hubungi saya</a>
       </div>
     </div>
   </header>
 
-  <!-- hero -->
-  <section class="relative overflow-hidden py-16 md:py-24 px-6">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center fade-up">
-      <div class="md:col-span-7 space-y-6">
-        <p class="text-base text-zinc-500 dark:text-zinc-400">portofolio & arsip karya digital</p>
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
-          merancang karya digital yang sederhana, fungsional & bermakna.
-        </h1>
-        <p class="text-xl text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
-          halo, saya <span class="text-ink dark:text-white font-bold underline decoration-accent decoration-2 underline-offset-4">nama lengkap anda</span> — kreator & pengembang web dengan fokus desain minimalis.
-        </p>
-        <div class="pt-4 flex flex-wrap gap-4">
-          <a href="#karya" class="px-7 py-3.5 bg-accent hover:bg-accentHover text-ink font-bold text-base transition">jelajahi karya</a>
-          <a href="#tentang" class="px-7 py-3.5 border border-zinc-300 dark:border-zinc-700 hover:border-ink dark:hover:border-white text-base transition">tentang saya</a>
-        </div>
-      </div>
-
-      <div class="md:col-span-5 relative flex justify-center">
-        <div class="absolute -bottom-6 -left-4 w-40 h-40 bg-dots opacity-70 -z-10"></div>
-        <div class="absolute -top-6 -right-4 w-32 h-32 bg-dots opacity-70 -z-10"></div>
-        <div class="w-full max-w-sm bg-cream dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 p-10 text-center">
-          <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-6">edisi portofolio 2026</p>
-          <div class="w-52 h-52 mx-auto rounded-full bg-accent flex flex-col items-center justify-center p-6 text-ink">
-            <span class="text-2xl font-bold leading-snug">desain &<br>pengembangan</span>
-            <span class="w-8 h-[1px] bg-ink/40 my-3"></span>
-            <span class="text-sm leading-tight">pendekatan minimalis untuk solusi modern</span>
-          </div>
-          <p class="mt-8 text-sm text-zinc-500 dark:text-zinc-400">berbasis di indonesia • siap berkolaborasi</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- strip fokus -->
-  <section class="border-y border-zinc-100 dark:border-zinc-900 py-10 px-6">
-    <div class="max-w-5xl mx-auto text-center">
-      <p class="text-sm text-zinc-400 mb-4">bidang fokus & teknologi</p>
-      <div class="flex flex-wrap justify-center items-center gap-6 md:gap-12 text-xl font-bold text-zinc-400 dark:text-zinc-600">
-        <span>ui/ux design</span><span>•</span><span>web development</span><span>•</span><span>typography</span><span>•</span><span>digital product</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- tentang -->
-  <section id="tentang" class="bg-cream dark:bg-zinc-900/50 py-24 px-6">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
-      <div class="md:col-span-5 relative">
-        <div class="absolute -bottom-5 -left-5 w-36 h-36 bg-dots"></div>
-        <div class="relative aspect-[4/5] bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
-          <img src="https://unsplash.com" alt="foto profil" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
-        </div>
-      </div>
-      <div class="md:col-span-7 space-y-6 md:pl-6">
-        <h2 class="text-3xl md:text-4xl font-bold">tentang nama lengkap anda</h2>
-        <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-          saya percaya desain yang baik tidak membutuhkan banyak hiasan. dengan memadukan tipografi yang nyaman dibaca, struktur jelas, dan performa cepat, setiap produk digital dapat menyampaikan pesannya secara efektif.
-        </p>
-        <ul class="space-y-3 pt-2 text-base">
-          <li class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-accent flex-shrink-0"></span><span>pengalaman 3+ tahun membangun situs web & antarmuka aplikasi</span></li>
-          <li class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-accent flex-shrink-0"></span><span>fokus pada desain responsif, aksesibilitas, dan kecepatan halaman</span></li>
-          <li class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-accent flex-shrink-0"></span><span>terbuka untuk proyek lepas (freelance) maupun kerja sama tim</span></li>
-        </ul>
-        <div class="pt-4">
-          <a href="#kontak" class="inline-block px-6 py-3 border border-zinc-300 dark:border-zinc-700 hover:bg-ink hover:text-white dark:hover:bg-white dark:hover:text-ink text-base transition">unduh cv / resume</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- karya & proyek -->
-  <section id="karya" class="py-24 px-6 max-w-6xl mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+  <section class="hero">
+    <div class="container hero-grid">
       <div>
-        <p class="text-sm text-zinc-400 mb-2">arsip pilihan</p>
-        <h2 class="text-3xl md:text-4xl font-bold">karya & proyek terbaru</h2>
+        <span class="tag">portofolio & arsip karya digital</span>
+        <h1>merancang karya digital yang sederhana, fungsional & bermakna.</h1>
+        <p>halo, saya <span class="highlight">nama lengkap anda</span> — kreator & pengembang web dengan pendekatan desain minimalis dan tipografi yang bersih.</p>
+        <div class="hero-actions">
+          <a href="#karya" class="btn btn-primary">jelajahi karya</a>
+          <a href="#tentang" class="btn btn-outline">tentang saya</a>
+        </div>
       </div>
-      <p class="text-base text-zinc-500 max-w-md">kumpulan proyek terpilih dengan pendekatan minimalis dan perhatian pada detail.</p>
+      <div class="card-wrap">
+        <div class="dots dots-bl"></div>
+        <div class="dots dots-tr"></div>
+        <div class="editorial-card">
+          <span class="tag">edisi portofolio 2026</span>
+          <div class="circle-badge">
+            <strong>desain &<br>pengembangan</strong>
+            <span class="circle-line"></span>
+            <span style="font-size:14px;">pendekatan minimalis untuk solusi modern</span>
+          </div>
+          <span class="tag" style="margin:0;">indonesia • tersedia untuk kolaborasi</span>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="grid md:grid-cols-3 gap-10">
-      <article class="group space-y-4">
-        <div class="aspect-[4/3] bg-cream dark:bg-zinc-900 overflow-hidden border border-zinc-100 dark:border-zinc-800">
-          <img src="https://unsplash.com" alt="proyek 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-        </div>
-        <div class="flex justify-between text-sm text-zinc-400 pt-1"><span>web desain & dev</span><span>2026</span></div>
-        <h3 class="text-2xl font-bold">platform publikasi digital</h3>
-        <p class="text-base text-zinc-600 dark:text-zinc-400">antarmuka membaca artikel dan buku digital yang bersih dengan fokus penuh pada kenyamanan tipografi.</p>
-      </article>
+  <section class="strip">
+    <div class="container">
+      <span style="font-size:14px;">bidang fokus & keahlian utama</span>
+      <div class="strip-items">
+        <span>ui/ux design</span><span>•</span>
+        <span>web development</span><span>•</span>
+        <span>typography</span><span>•</span>
+        <span>digital product</span>
+      </div>
+    </div>
+  </section>
 
-      <article class="group space-y-4">
-        <div class="aspect-[4/3] bg-cream dark:bg-zinc-900 overflow-hidden border border-zinc-100 dark:border-zinc-800">
-          <img src="https://unsplash.com" alt="proyek 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-        </div>
-        <div class="flex justify-between text-sm text-zinc-400 pt-1"><span>aplikasi produktivitas</span><span>2025</span></div>
-        <h3 class="text-2xl font-bold">sistem catatan & kerja</h3>
-        <p class="text-base text-zinc-600 dark:text-zinc-400">alat pencatatan harian berbasis web tanpa gangguan visual untuk membantu tim tetap fokus.</p>
-      </article>
+  <section id="tentang" class="section-cream">
+    <div class="container about-grid">
+      <div class="card-wrap">
+        <div class="dots dots-bl"></div>
+        <div class="photo-box">[ tempat foto profil anda ]</div>
+      </div>
+      <div>
+        <h2>tentang nama lengkap anda</h2>
+        <p style="color:var(--muted);">saya percaya desain yang baik tidak membutuhkan banyak hiasan. dengan memadukan tipografi yang nyaman dibaca, struktur yang jelas, dan performa cepat, setiap karya digital dapat menyampaikan pesannya secara efektif.</p>
+        <ul class="about-list">
+          <li><span class="dot-bullet"></span><span>pengalaman 3+ tahun membangun situs web & antarmuka aplikasi</span></li>
+          <li><span class="dot-bullet"></span><span>fokus pada desain responsif, aksesibilitas, dan kecepatan halaman</span></li>
+          <li><span class="dot-bullet"></span><span>terbuka untuk proyek lepas (freelance) maupun kerja sama tim</span></li>
+        </ul>
+        <a href="#kontak" class="btn btn-outline">unduh cv / resume</a>
+      </div>
+    </div>
+  </section>
 
-      <article class="group space-y-4">
-        <div class="aspect-[4/3] bg-cream dark:bg-zinc-900 overflow-hidden border border-zinc-100 dark:border-zinc-800">
+  <section id="karya" class="section-white">
+    <div class="container">
+      <span class="tag">arsip pilihan</span>
+      <h2>karya & proyek terbaru</h2>
+      <div class="grid-3">
+        <article class="work-item">
+          <div class="work-thumb">[ pratinjau karya 01 ]</div>
+          <div class="work-meta"><span>web desain & dev</span><span>2026</span></div>
+          <h3>platform publikasi digital</h3>
+          <p>antarmuka membaca artikel dan buku digital yang bersih dengan fokus penuh pada kenyamanan tipografi.</p>
+        </article>
+        <article class="work-item">
+          <div class="work-thumb">[ pratinjau karya 02 ]</div>
